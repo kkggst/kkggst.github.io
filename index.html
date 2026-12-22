@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>给王鑫娜</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: system-ui, -apple-system, "PingFang SC", sans-serif;
+    color: #fff;
+    gap: 18px;
+    padding: 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* 三张背景图轮播层 */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    z-index: 0;
+  }
+  .bg-layer.active { opacity: 1; }
+
+  /* 暗色遮罩，让文字更清楚 */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.42);
+    z-index: 1;
+  }
+
+  .heart, h1, p, .hint {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* 爱心 */
+  .heart {
+    width: 90px;
+    height: 90px;
+    background: #ff4d6d;
+    transform: rotate(-45deg);
+    position: relative;
+    cursor: pointer;
+    animation: beat 1.4s ease-in-out infinite;
+    box-shadow: 0 0 40px rgba(255, 77, 109, 0.65);
+    margin-bottom: 22px;
+  }
+  .heart::before,
+  .heart::after {
+    content: "";
+    width: 90px;
+    height: 90px;
+    background: #ff4d6d;
+    border-radius: 50%;
+    position: absolute;
+  }
+  .heart::before { top: -45px; left: 0; }
+  .heart::after { left: 45px; top: 0; }
+
+  @keyframes beat {
+    0%, 100% { transform: rotate(-45deg) scale(1); }
+    50% { transform: rotate(-45deg) scale(1.08); }
+  }
+
+  h1 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.96);
+    text-shadow: 0 1px 8px rgba(0,0,0,0.7);
+    max-width: 320px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  p.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hint {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 6px;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+  }
+</style>
+</head>
+<body>
+
+  <!-- 三张照片背景层 -->
+  <div class="bg-layer active" style="background-image: url('bg1.jpg');"></div>
+  <div class="bg-layer" style="background-image: url('bg2.jpg');"></div>
+  <div class="bg-layer" style="background-image: url('bg3.jpg');"></div>
+
+  <div class="heart" id="heart"></div>
+  <h1>王鑫娜</h1>
+  <p id="loveText">
+    我爱你，王鑫娜<br>
+    我永远爱你，王鑫娜<br>
+    爱你到太阳爆炸还爱你！！
+  </p>
+  <div class="hint">点一下爱心 💗</div>
+
+<script>
+  // 点击爱心显示情话
+  const heart = document.getElementById('heart');
+  const loveText = document.getElementById('loveText');
+  const hint = document.querySelector('.hint');
+
+  heart.addEventListener('click', () => {
+    loveText.classList.add('show');
+    hint.textContent = '❤️ 永远爱你';
+    heart.style.animation = 'none';
+    heart.offsetHeight;
+    heart.style.animation = 'beat 1.4s ease-in-out infinite';
+  });
+
+  // 三张背景轮播
+  const layers = document.querySelectorAll('.bg-layer');
+  let current = 0;
+  setInterval(() => {
+    layers[current].classList.remove('active');
+    current = (current + 1) % layers.length;
+    layers[current].classList.add('active');
+  }, 4000);
+</script>
+</body>
+</html>
